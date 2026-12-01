@@ -29,6 +29,42 @@ def usage():
     print("netcat_sub.py -t 192.168.0.1 -p 5555 -l -e=\"cat /etc/passwd\("")")
     print("echo 'ABCDEFGHI' | ./netcat_sub.py -t 192.168.0.1 -p 135")
     
+    
+def client_sender(buffer):
+    client = socket.socket(socket.AF_INET , socket.SOCK_STREAM)
+    
+    try:
+        client.connect((target, port))
+        if len(buffer):
+            client.send(buffer)
+        while True:
+            recv_len = 1
+            response = ""
+            
+            while recv_len:
+                data = client.recv(4096)
+                recv_len = len(data)
+                response+= data
+                
+                if recv_len < 4096:
+                    break
+            print(response)
+            
+            buffer = raw_input("")
+            buffer += "\n"
+            
+            client.send(buffer)
+            
+    except:
+        print("[*] Exception! Exiting")
+        
+        client.close
+    
+    
+    
+    
+    
+    
 def main():
     global listen
     global port
@@ -48,8 +84,30 @@ def main():
     for o,a in opts:
         if o in ("h", "--help"):
             usage()
-            if o in ("h", "--help"):
-                usage()
-        
+        elif o in ("l", "--listen"):
+            usage()
+        elif o in ("e", "--execute"):
+            usage()
+        elif o in ("c", "--commandshell"):
+            usage()
+        elif o in ("u", "--upload"):
+            usage()
+        elif o in ("t", "--target"):
+            usage()
+        elif o in ("p", "--port"):
+            usage()
+        else:
+            assert False, "Unhandled Option"
+    if not listen and len(target) and port > 0:
+        buffer = sys.stdin.read()
+    
+        client_sender(buffer)
+    if listen:
+        server_loop()
+
+main()
+    
+    
+
 
  
