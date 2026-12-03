@@ -14,7 +14,7 @@ upload_destination  = ""
 port                = 0
 
 def usage():
-    print("BHP Net tool")
+    print("netcat_sub tool")
     print
     print("-l  --listen                 -listen on [host]:[port] for incoming connection")
     print("-e  --execute=file_to_run -execute the given file upon receiving a connection")
@@ -85,17 +85,17 @@ def main():
         if o in ("h", "--help"):
             usage()
         elif o in ("l", "--listen"):
-            usage()
+            listen = True
         elif o in ("e", "--execute"):
-            usage()
+            execute = a
         elif o in ("c", "--commandshell"):
-            usage()
+            command = True
         elif o in ("u", "--upload"):
-            usage()
+            upload_destination = a
         elif o in ("t", "--target"):
-            usage()
+            target = a
         elif o in ("p", "--port"):
-            usage()
+            port = int(a)
         else:
             assert False, "Unhandled Option"
     if not listen and len(target) and port > 0:
