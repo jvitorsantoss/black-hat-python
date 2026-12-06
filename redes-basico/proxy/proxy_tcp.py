@@ -22,4 +22,25 @@ def server_loop(local_host,local_port,remote_host,remote_port,recive_first):
         proxy_thread = threading.Thread(target=proxy_handler,args=(client_socket,remote_host,remote_port,recive_first))
         proxy_thread.start()
         
+def main():
+    if len(sys.argv[1:]) != 5:
+        print("Usage: python proxy_tcp.py [localhost] [localport] [remotehost] [remoteport] [recivefirst]")
+        print("Example: python proxy_tcp.py 127.0.0.1 9000 10.12.132.1 9000 True")
+        sys.exit(0)
+        
+    local_host = sys.argv[1]
+    local_port = int(sys.argv[2])
+    
+    remote_host = sys.argv[3]
+    remote_port = int(sys.argv[4])
+    
+    receiv_first = sys.argv[5]
+    if "True" in receiv_first:
+        receiv_first = True
+    else:
+        receiv_first = False
+    
+    server_loop(local_host,local_port,remote_host,remote_port,receiv_first)
+    
+main()
     
