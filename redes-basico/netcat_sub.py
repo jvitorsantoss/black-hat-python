@@ -75,10 +75,10 @@ def server_loop():
     server.listen(5)
     
     while True:
-        client_socket, addr = server.accept
+        client_socket, addr = server.accept()
     
-    client_thread = threading.Thread(target=client_handler, args=(client_socket,))
-    client_thread.start()
+        client_thread = threading.Thread(target=client_handler, args=(client_socket,))
+        client_thread.start()
     
 
     
