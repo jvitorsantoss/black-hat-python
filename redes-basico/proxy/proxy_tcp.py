@@ -21,7 +21,21 @@ def server_loop(local_host,local_port,remote_host,remote_port,recive_first):
         
         proxy_thread = threading.Thread(target=proxy_handler,args=(client_socket,remote_host,remote_port,recive_first))
         proxy_thread.start()
-        
+
+def proxy_handler(client_socket, remote_host, remote_port, receive_first):
+    remote_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    remote_socket.connect((remote_host, remote_port))
+
+    if receive_first:
+        remote_buffer = receive_from(remote_socket)
+        hexdump(remote_buffer)
+
+        remote_buffer = response_handler(remote_buffer)
+        if len(remote_buffer):
+            print("[<==] Sending %d bytes to localhost" % len(remote_buffer))
+            client_socket.send(remote_buffer)
+
+
 def main():
     if len(sys.argv[1:]) != 5:
         print("Usage: python proxy_tcp.py [localhost] [localport] [remotehost] [remoteport] [recivefirst]")
