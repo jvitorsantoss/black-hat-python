@@ -70,6 +70,25 @@ def hexdump(src, length=16):
         result.append(b"%04X  %-*s     %s" %(i, length*(digits+1), hexa, text))
         print b'\n'.join(result)
 
+def receive_from(connection):
+    buffer = ""
+    
+    connection.settimeout(2)
+
+    try:
+        while True:
+            data = connection.recv(4096)
+
+            if not data:
+                break
+            bufer += data
+    except:
+        pass
+
+    return buffer
+
+
+
 def main():
     if len(sys.argv[1:]) != 5:
         print("Usage: python proxy_tcp.py [localhost] [localport] [remotehost] [remoteport] [recivefirst]")
