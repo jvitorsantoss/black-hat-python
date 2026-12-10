@@ -87,7 +87,11 @@ def receive_from(connection):
 
     return buffer
 
+def request_handler(buffer):
+    return buffer
 
+def response_handler(buffer):
+    return buffer
 
 def main():
     if len(sys.argv[1:]) != 5:
